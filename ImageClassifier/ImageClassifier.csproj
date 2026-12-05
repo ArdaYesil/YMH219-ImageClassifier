@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- .NET 8 yoksa makinedeki daha yeni .NET sürümüyle de çalışsın -->
+    <RollForward>LatestMajor</RollForward>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ImageClassifier</RootNamespace>
+    <AssemblyName>ImageClassifier</AssemblyName>
+    <!-- TensorFlow yerel kütüphanesi yalnızca 64 bit -->
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ML.NET çekirdeği -->
+    <PackageReference Include="Microsoft.ML" Version="4.0.2" />
+    <!-- Görüntüleri bayt olarak yükleme (LoadRawImageBytes) -->
+    <PackageReference Include="Microsoft.ML.ImageAnalytics" Version="4.0.2" />
+    <!-- Görüntü sınıflandırma eğiticisi: önceden eğitilmiş ağ ile transfer learning (Model Builder'ın kullandığı yöntem) -->
+    <PackageReference Include="Microsoft.ML.Vision" Version="4.0.2" />
+    <!-- TensorFlow'un Windows CPU kütüphanesi -->
+    <PackageReference Include="SciSharp.TensorFlow.Redist" Version="2.3.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Hazır eğitilmiş model ve eğitim raporu: uygulama ilk açılışta bunları yükler -->
+    <None Include="Model\FruitModel.zip" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('Model\FruitModel.zip')" />
+    <None Include="Model\FruitModel.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('Model\FruitModel.json')" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,24 @@
+# Visual Studio / .NET derleme çıktıları
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+TestResults/
+*.log
+.vscode/
+.idea/
+
+# Uygulamanın ürettiği eğitim veri seti ve tahmin çıktıları (yeniden üretilebilir)
+Dataset/
+*.csv
+
+# Yayınlanmış tek dosya exe (GitHub'a gitmesin)
+Exe/

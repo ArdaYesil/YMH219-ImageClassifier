@@ -1,0 +1,55 @@
+{
+  "Classes": [
+    "Elma",
+    "Kivi",
+    "Limon",
+    "Muz",
+    "Portakal"
+  ],
+  "TrainCount": 2000,
+  "TestCount": 500,
+  "MicroAccuracy": 0.996,
+  "MacroAccuracy": 0.9960000000000001,
+  "LogLoss": 0.024386814883496612,
+  "TrainingSeconds": 105.6261254,
+  "Trainer": "ML.NET ImageClassificationTrainer, transfer learning (MobileNetV2)",
+  "Environment": "CPU (16 mantıksal çekirdek, GPU yok), Microsoft Windows 10.0.26200, .NET 10.0.12",
+  "TrainedAt": "2026-12-05T19:48:38.8430461+03:00",
+  "ConfusionMatrix": [
+    [
+      99,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      100,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      99,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      100,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100
+    ]
+  ]
+}
